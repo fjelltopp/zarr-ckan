@@ -1,5 +1,6 @@
 import logging
 from collections import OrderedDict
+from flask import Blueprint
 import ckanext.blob_storage.helpers as blobstorage_helpers
 import ckan.lib.uploader as uploader
 import ckan.plugins as plugins
@@ -51,7 +52,7 @@ class ZaRRPlugin(plugins.SingletonPlugin, DefaultPermissionLabels):
     # IBlueprint
     def get_blueprint(self):
         """Add custom routes for FAQ and other pages."""
-        blueprint = toolkit.Blueprint('zarr', __name__)
+        blueprint = Blueprint('zarr', __name__)
         blueprint.add_url_rule('/faq', 'faq', self.faq_page)
         return blueprint
 
